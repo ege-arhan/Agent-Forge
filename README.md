@@ -1,6 +1,8 @@
 # AgentForge
 
-**An open-source Agent CI/CD and evaluation platform.**
+**Your agent passed review, then quietly got worse. AgentForge versions every agent
+config, runs each change in a sandbox against the same benchmark, and blocks the
+regression before it ships — open source, self-hosted.**
 
 AgentForge treats an LLM agent the way CI/CD treats code: every agent
 configuration (model, prompt, tools, memory, limits, sandbox) is a stored,
