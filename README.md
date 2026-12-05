@@ -1,6 +1,10 @@
 # AgentForge
 
-**An open-source Agent CI/CD and evaluation platform.**
+[![CI](https://github.com/ege-arhan/Agent-Forge/actions/workflows/ci.yml/badge.svg)](https://github.com/ege-arhan/Agent-Forge/actions/workflows/ci.yml) [![Security](https://github.com/ege-arhan/Agent-Forge/actions/workflows/security.yml/badge.svg)](https://github.com/ege-arhan/Agent-Forge/actions/workflows/security.yml) [![Release](https://img.shields.io/github/v/release/ege-arhan/Agent-Forge)](https://github.com/ege-arhan/Agent-Forge/releases) [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://github.com/ege-arhan/Agent-Forge/blob/main/pyproject.toml) [![License](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/ege-arhan/Agent-Forge/blob/main/LICENSE)
+
+**Your agent passed review, then quietly got worse. AgentForge versions every agent
+config, runs each change in a sandbox against the same benchmark, and blocks the
+regression before it ships — open source, self-hosted.**
 
 AgentForge treats an LLM agent the way CI/CD treats code: every agent
 configuration (model, prompt, tools, memory, limits, sandbox) is a stored,
