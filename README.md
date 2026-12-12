@@ -118,7 +118,17 @@ Details, design decisions and trust boundaries: [ARCHITECTURE.md](ARCHITECTURE.m
 
 ## Installation
 
-Requires Python 3.12+.
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+One command, no clone (installs the CLI into an isolated environment):
+
+```bash
+uvx --from git+https://github.com/ege-arhan/Agent-Forge agentforge --version
+```
+
+To keep it on your PATH instead: `uv tool install --from git+https://github.com/ege-arhan/Agent-Forge agentforge`.
+
+Working on AgentForge itself? Clone it:
 
 ```bash
 git clone https://github.com/ege-arhan/Agent-Forge && cd Agent-Forge
@@ -139,7 +149,9 @@ docker compose up --build       # dashboard http://localhost:3000, API http://lo
 ## Quick start (offline, no API key)
 
 The scripted demo agent replays fixed solutions, so you can see the whole
-pipeline without a model. Its scores say nothing about real models.
+pipeline without a model. Its scores say nothing about real models. The demo
+reads `examples/` from the checkout, so run it inside a clone (the `uvx`
+install ships the CLI only).
 
 ```bash
 agentforge bench run examples/benchmarks/starter.yaml -a examples/agents/scripted-demo.yaml
