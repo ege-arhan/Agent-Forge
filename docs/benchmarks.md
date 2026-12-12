@@ -118,6 +118,11 @@ agentforge bench gate --baseline REPORT_OR_ID --candidate REPORT_OR_ID [threshol
 agentforge experiment run EXPERIMENT.yaml [--json]
 ```
 
+If you pass a directory to `agentforge bench list`, it must exist and be a
+directory. A missing path or a file produces an error on stderr and exit code
+2. An empty directory succeeds with no output. Omit the path to search the
+configured benchmark directories.
+
 API: `GET /api/v1/benchmarks/suites`, `POST /api/v1/benchmarks/runs`,
 `GET /api/v1/benchmarks/runs[/{id}]`, `GET /api/v1/benchmarks/runs/{id}/report`,
 `GET /api/v1/benchmarks/runs/{id}/analysis`, `GET /api/v1/benchmarks/compare`,

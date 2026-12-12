@@ -70,6 +70,27 @@ def test_run_failing_evaluation_exit_code(capsys: pytest.CaptureFixture[str]) ->
     assert "evaluation: FAILED" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("create_file", [False, True], ids=["missing", "file"])
+def test_bench_list_rejects_invalid_directory(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], create_file: bool
+) -> None:
+    path = tmp_path / "suites"
+    if create_file:
+        path.touch()
+    assert main(["bench", "list", str(path)]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert str(path) in captured.err
+    assert "directory" in captured.err
+
+
+def test_bench_list_accepts_empty_directory(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["bench", "list", str(tmp_path)]) == 0
+    assert capsys.readouterr().out == ""
+
+
 def test_bench_and_experiment_commands(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["bench", "list", str(EXAMPLES / "benchmarks")]) == 0
     assert "starter" in capsys.readouterr().out
