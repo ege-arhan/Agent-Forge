@@ -410,6 +410,9 @@ def cmd_bench_list(args: argparse.Namespace) -> int:
     from agentforge.benchmarks import discover_suites
     from agentforge.settings import get_settings
 
+    if args.dir is not None and (not args.dir or not Path(args.dir).is_dir()):
+        print(f"error: not a benchmark directory: {args.dir}", file=sys.stderr)
+        return EXIT_USAGE
     directory = args.dir or get_settings().benchmark_dirs
     for suite_id, (path, suite) in discover_suites(directory).items():
         print(f"{suite_id:<24} {len(suite.tasks):>3} tasks  {path}  {suite.name}")
