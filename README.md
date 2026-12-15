@@ -149,12 +149,20 @@ docker compose up --build       # dashboard http://localhost:3000, API http://lo
 ## Quick start (offline, no API key)
 
 The scripted demo agent replays fixed solutions, so you can see the whole
-pipeline without a model. Its scores say nothing about real models. The demo
-reads `examples/` from the checkout, so run it inside a clone (the `uvx`
-install ships the CLI only).
+pipeline without a model. The scores describe the replay. The starter suite
+and its scripted agent are bundled with the CLI, so you can run them from
+an empty directory.
 
 ```bash
-agentforge bench run examples/benchmarks/starter.yaml -a examples/agents/scripted-demo.yaml
+uvx --from git+https://github.com/ege-arhan/Agent-Forge agentforge demo
+```
+
+With the CLI on your PATH, run the same benchmark and inspect the saved runs.
+Use `agentforge demo --no-db` to skip persistence or add `-t create-greeting`
+for one task. Commands that reference other files in `examples/` require a checkout.
+
+```bash
+agentforge demo
 agentforge runs list
 agentforge runs show <run-id>
 ```
