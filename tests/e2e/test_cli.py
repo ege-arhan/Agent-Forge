@@ -94,11 +94,21 @@ def test_bench_and_experiment_commands(capsys: pytest.CaptureFixture[str]) -> No
     assert {row["variant"] for row in data["comparison"]} == {"baseline", "max-steps-2"}
 
 
+def test_agents_list_empty(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["agents", "list"]) == 0
+    out = capsys.readouterr().out
+    assert "No agents stored" in out
+    assert "agentforge agents create <file.yaml>" in out
+
+
 def test_agents_tools_providers(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["agents", "create", DEMO]) == 0
     assert main(["agents", "create", DEMO]) == 0  # identical config: no new version
+    capsys.readouterr()
     assert main(["agents", "list"]) == 0
-    assert "v1" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "v1" in out
+    assert "No agents stored" not in out
     changed = tmp_path / "demo.yaml"
     data = yaml.safe_load(Path(DEMO).read_text())
     changed.write_text(yaml.safe_dump({**data, "description": "changed"}))
