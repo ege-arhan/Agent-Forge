@@ -72,3 +72,14 @@ def test_duplicate_suite_ids_across_directories_are_rejected(tmp_path: Path) -> 
         )
     with pytest.raises(BenchmarkError, match="duplicate benchmark suite id"):
         discover_suites([tmp_path / "a", tmp_path / "b"])
+
+
+def test_offline_demo_files_are_independent_of_cwd(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from agentforge.demo import demo_paths
+
+    monkeypatch.chdir(tmp_path)
+    suite_path, agent_path = demo_paths()
+    assert load_suite(suite_path).id == "starter"
+    assert load_agent_config(agent_path).model.provider == "scripted"

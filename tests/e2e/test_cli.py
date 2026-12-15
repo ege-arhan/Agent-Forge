@@ -248,3 +248,12 @@ def test_dogfood_script(
         sandbox="docker",
     )
     assert kept.model.model == "claude-sonnet-5" and kept.sandbox.kind.value == "docker"
+
+
+def test_demo_outside_checkout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    assert main(["demo", "--no-db", "-t", "create-greeting"]) == 0
+    assert "pass rate 100.00%" in capsys.readouterr().out
+    assert not (tmp_path / "examples").exists()

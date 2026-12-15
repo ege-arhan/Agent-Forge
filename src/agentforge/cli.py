@@ -223,8 +223,14 @@ async def cmd_bench_run(args: argparse.Namespace) -> int:
     from agentforge.storage.tracking import StorageRecorder
 
     settings = get_settings()
-    suite = load_suite(args.suite)
-    config = load_agent_config(args.agent)
+    if args.command == "demo":
+        from agentforge.demo import demo_paths
+
+        suite_file, agent_file = demo_paths()
+    else:
+        suite_file, agent_file = args.suite, args.agent
+    suite = load_suite(suite_file)
+    config = load_agent_config(agent_file)
     if args.no_db and (args.save_agent or args.report):
         print("error: --save-agent and --report need the database", file=sys.stderr)
         return EXIT_USAGE
@@ -582,6 +588,23 @@ def _safe_url(url: str) -> str:
 
 
 # --------------------------------------------------------------------- parser
+def _bench_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("-r", "--repeats", type=int)
+    parser.add_argument("-t", "--task", action="append", help="only this task id (repeatable)")
+    parser.add_argument("-c", "--concurrency", type=int, default=1)
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--no-db", action="store_true")
+    parser.add_argument(
+        "--save-agent",
+        action="store_true",
+        help="store the agent (new version if its config changed) and link the benchmark to it",
+    )
+    parser.add_argument(
+        "--report", metavar="DIR", help="write a JSON+Markdown report under DIR/<offline|real>/"
+    )
+    parser.set_defaults(handler=cmd_bench_run)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="agentforge", description="Build, run, evaluate and benchmark LLM agents."
@@ -609,26 +632,16 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--port", type=int, default=8000)
     serve.set_defaults(handler=cmd_serve)
 
+    demo = sub.add_parser("demo", help="run the packaged offline starter benchmark")
+    _bench_options(demo)
+
     bench = sub.add_parser("bench", help="benchmarks").add_subparsers(
         dest="bench_cmd", required=True
     )
     bench_run = bench.add_parser("run", help="run a benchmark suite")
     bench_run.add_argument("suite", help="suite file")
     bench_run.add_argument("-a", "--agent", required=True, help="agent config file")
-    bench_run.add_argument("-r", "--repeats", type=int)
-    bench_run.add_argument("-t", "--task", action="append", help="only this task id (repeatable)")
-    bench_run.add_argument("-c", "--concurrency", type=int, default=1)
-    bench_run.add_argument("--json", action="store_true")
-    bench_run.add_argument("--no-db", action="store_true")
-    bench_run.add_argument(
-        "--save-agent",
-        action="store_true",
-        help="store the agent (new version if its config changed) and link the benchmark to it",
-    )
-    bench_run.add_argument(
-        "--report", metavar="DIR", help="write a JSON+Markdown report under DIR/<offline|real>/"
-    )
-    bench_run.set_defaults(handler=cmd_bench_run)
+    _bench_options(bench_run)
     bench_report = bench.add_parser("report", help="result report of a stored benchmark run")
     bench_report.add_argument("benchmark_run_id")
     bench_report.add_argument("--out", metavar="DIR", help="save under DIR/<offline|real>/")
