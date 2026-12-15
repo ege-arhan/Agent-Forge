@@ -204,7 +204,8 @@ approval: {require_for: [process:exec, network], timeout_seconds: 3600}
 
 More examples in [`examples/agents/`](examples/agents). Store agents for the
 API/dashboard with `agentforge agents create my-coder.yaml` or
-`POST /api/v1/agents`.
+`POST /api/v1/agents`. Run `agentforge agents list` to see stored agents and
+their versions. If the list is empty, the command shows how to create the first agent.
 
 ## Running agents
 
