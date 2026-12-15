@@ -112,3 +112,7 @@ ignore_missing_imports = true
 [tool.coverage.run]
 source = ["agentforge"]
 branch = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/benchmarks/starter.yaml" = "agentforge/_demo/benchmarks/starter.yaml"
+"examples/agents/scripted-demo.yaml" = "agentforge/_demo/agents/scripted-demo.yaml"
