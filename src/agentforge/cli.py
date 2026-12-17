@@ -520,9 +520,15 @@ async def cmd_agents_list(args: argparse.Namespace) -> int:
         agents = await AgentRepository(db).list()
     finally:
         await db.dispose()
+
+    if not agents:
+        print("no agents stored yet; create one with: agentforge agents create <file.yaml>")
+        return EXIT_OK
+
     for agent in agents:
         m = agent.config.model
         print(f"{agent.id}  {agent.name:<24} v{agent.version}  {m.provider}/{m.model or '-'}")
+
     return EXIT_OK
 
 
